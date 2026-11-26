@@ -112,23 +112,23 @@ const PUBLICATIONS = [
 }`
   },
   {
-    status: "accepted",
+    status: "published",
     authors: "G. Conforti, A. Durmus, G. Greco",
     title: "Quantitative contraction rates for Sinkhorn's algorithm: beyond bounded costs and compact marginals",
-    venue: "arXiv:2304.04451 (04/2023) — accepted in <strong>Annals of Applied Probability</strong>",
-    journal: null,
+    venue: "<strong>Annals of Applied Probability</strong> 36(6): PAGES (2026)",
+    journal: "https://doi.org/10.1214/26-AAP2349",
     arxiv: "https://arxiv.org/abs/2304.04451",
     abstract: "We show non-asymptotic exponential convergence of Sinkhorn iterates to the Schrödinger potentials, solutions of the quadratic Entropic Optimal Transport problem on $\\mathbb{R}^ d$.  Our results hold under mild assumptions on the marginal inputs: in particular, we only assume that they admit an asymptotically positive log-concavity profile, covering as special cases log-concave distributions and bounded smooth perturbations of quadratic potentials.  Up to the authors' knowledge, these are the first results which establish exponential convergence of Sinkhorn's algorithm in a general setting without assuming bounded cost functions or compactly supported marginals.",   
     bibtex:
-`@article{ConfortiDurmusGreco2023contraction,
+`@article{ConfortiDurmusGreco2026contraction,
   author  = {Conforti, Giovanni and Durmus, Alain and Greco, Giacomo},
   title   = {Quantitative contraction rates for {S}inkhorn's algorithm: beyond bounded costs and compact marginals},
   journal = {Annals of Applied Probability},
-  year    = {2023},
-  note    = {To appear},
-  eprint  = {2304.04451},
-  archivePrefix = {arXiv},
-  primaryClass  = {math.PR}
+  volume  = {36},
+  number  = {6},
+  pages   = {PAGES},
+  year    = {2026},
+  doi     = {10.1214/26-AAP2349}
 }`
   },
   {
