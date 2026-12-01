@@ -31,7 +31,7 @@ const TEACHING = [
     role: "Professore a contratto",
     title: "Complementi di Probabilità (Conditional expectation and martingale theory)",
     context: "CdL Magistrale in Matematica, Università di Roma Tor Vergata · A.A. 2026/2027",
-    description: "",
+    description: "20 hours",
     materials: [
       {label: "Canale Microsoft Teams", url: "https://teams.microsoft.com/l/channel/19%3AUZCtNcxhzlsErvDOcGBcojDrNzL_WBBE4jLCnC6EVbE1%40thread.tacv2/General?groupId=89458e14-a8f0-47ef-9b39-3492f6b788d0&tenantId=24c5be2a-d764-40c5-9975-82d08ae47d0e"}
     ],
