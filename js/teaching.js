@@ -29,6 +29,34 @@
 const TEACHING = [
   {
     role: "Professore a contratto",
+    title: "Complementi di Probabilità (Conditional expectation and martingale theory)",
+    context: "CdL Magistrale in Matematica, Università di Roma Tor Vergata · A.A. 2026/2027",
+    description: "",
+    materials: [
+      {label: "Canale Microsoft Teams", url: "https://teams.microsoft.com/l/channel/19%3AUZCtNcxhzlsErvDOcGBcojDrNzL_WBBE4jLCnC6EVbE1%40thread.tacv2/General?groupId=89458e14-a8f0-47ef-9b39-3492f6b788d0&tenantId=24c5be2a-d764-40c5-9975-82d08ae47d0e"}
+    ],
+    popups: [
+      {
+        label: "Dispense ed esercitazioni",
+        title: "Complementi di Probabilità — dispense ed esercitazioni",
+        sections: [
+          {
+            heading: "Dispense",
+            links: [
+              {label: "Lezione 1 — La media condizionale", url: "assets/compl_prob/lezione01.pdf"},
+              {label: "Lezione 2 — Proprietà della media condizionale", url: "assets/compl_prob/lezione02.pdf"}
+            ]
+          },
+          {
+            heading: "Esercitazioni",
+            links: []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    role: "Professore a contratto",
     title: "Exercise sessions corso Matematica",
     context: "CdL Scienze Biologiche Tor Vergata · A.Y. 2025/2026",
     description: "30 hours",
@@ -69,26 +97,94 @@ function renderTeaching(){
       li.appendChild(desc);
     }
 
-    if (course.materials && course.materials.length){
-      const actions = document.createElement("div");
-      actions.className = "pub__actions";
-      course.materials.forEach(m => {
-        const a = document.createElement("a");
-        a.className = "btn btn--ghost btn--sm";
-        a.href = m.url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = m.label;
-        actions.appendChild(a);
-      });
-      li.appendChild(actions);
-    }
+    const actions = document.createElement("div");
+    actions.className = "pub__actions";
+
+    (course.materials || []).forEach(m => {
+      const a = document.createElement("a");
+      a.className = "btn btn--ghost btn--sm";
+      a.href = m.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = m.label;
+      actions.appendChild(a);
+    });
+
+    (course.popups || []).forEach(pp => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn--ghost btn--sm";
+      btn.textContent = pp.label;
+      btn.addEventListener("click", () => openMaterialsModal(pp));
+      actions.appendChild(btn);
+    });
+
+    if (actions.children.length) li.appendChild(actions);
 
     frag.appendChild(li);
   });
 
   list.appendChild(frag);
 }
+
+/* ==========================================================================
+   Pop-up (dispense / esercitazioni)
+   ========================================================================== */
+const overlay     = document.getElementById("modalOverlay");
+const modalBody   = document.getElementById("modalBody");
+const modalTitle  = document.getElementById("modalTitle");
+const modalKicker = document.getElementById("modalKicker");
+let lastFocused = null;
+
+function openMaterialsModal(popup){
+  modalKicker.textContent = "Materiale del corso";
+  modalTitle.textContent = popup.title;
+  modalBody.innerHTML = "";
+
+  popup.sections.forEach(sec => {
+    const h = document.createElement("h4");
+    h.className = "modal__heading";
+    h.textContent = sec.heading;
+    modalBody.appendChild(h);
+
+    if (!sec.links.length){
+      const p = document.createElement("p");
+      p.className = "modal__empty";
+      p.textContent = "In arrivo.";
+      modalBody.appendChild(p);
+      return;
+    }
+
+    const ul = document.createElement("ul");
+    ul.className = "modal__links";
+    sec.links.forEach(l => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = l.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = l.label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    modalBody.appendChild(ul);
+  });
+
+  lastFocused = document.activeElement;
+  overlay.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").focus();
+}
+
+function closeModal(){
+  overlay.hidden = true;
+  document.body.style.overflow = "";
+  if (lastFocused) lastFocused.focus();
+}
+
+document.getElementById("modalClose").addEventListener("click", closeModal);
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
 
 /* Mobile nav toggle (same behaviour as the homepage) */
 const navToggle = document.getElementById("navToggle");

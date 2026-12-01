@@ -73,7 +73,16 @@
   <p><a href="index.html">&larr; Back to homepage</a></p>
   <p>© 2026 Giacomo Greco. All rights reserved. Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</p>
 </footer>
-</footer>
+
+<!-- Pop-up per dispense / esercitazioni -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" id="modalClose" aria-label="Chiudi">&times;</button>
+    <p class="modal__kicker" id="modalKicker"></p>
+    <h3 class="modal__title" id="modalTitle"></h3>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
 
 <script src="js/theme.js"></script>
 <script src="js/teaching.js"></script>

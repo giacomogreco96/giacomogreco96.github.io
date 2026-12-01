@@ -314,3 +314,14 @@ h1{
   white-space: pre-wrap; word-break: break-word;
 }
 .modal__copy{ margin-top: 14px; }
+
+/* Elenchi di link dentro il pop-up (pagina Teaching) */
+.modal__heading{
+  font-family: var(--serif); font-size: 1rem; font-weight: 600;
+  color: var(--ink); margin: 18px 0 8px;
+}
+.modal__heading:first-child{ margin-top: 0; }
+.modal__links{ list-style: none; margin: 0; padding: 0; }
+.modal__links li{ padding: 8px 0; border-top: 1px solid var(--paper-dim); }
+.modal__links li:first-child{ border-top: none; }
+.modal__empty{ margin: 0; color: var(--ink-soft); font-style: italic; }
