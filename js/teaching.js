@@ -44,7 +44,10 @@ const TEACHING = [
             heading: "Dispense",
             links: [
               {label: "Lezione 1 — La media condizionale", url: "assets/compl_prob/lezione01.pdf"},
-              {label: "Lezione 2 — Proprietà della media condizionale", url: "assets/compl_prob/lezione02.pdf"}
+              {label: "Lezione 2 — Proprietà della media condizionale", url: "assets/compl_prob/lezione02.pdf"},
+              {label: "Lezione 3 — Lemma di congelamento e leggi condizionali", url: "assets/compl_prob/lezione03.pdf"},
+              {label: "Lezione 4 — Filtrazioni e tempi d'arresto", url: "assets/compl_prob/lezione04.pdf"},
+              {label: "Lezione 5 — Martingale, super- e submartingale", url: "assets/compl_prob/lezione05.pdf"}
             ]
           },
           {
