@@ -36,8 +36,8 @@ const PUBLICATIONS = [
     year: "2026",
     authors: "G. Greco, D. Marinucci",
     title: "Sparsity for isotropic spherical random fields",
-    venue: "<strong>Theory of Probability and Mathematical Statistics</strong>, published online 2026",
-    journal: "https://pubs.ams.org/TPMS/0000-000-00/S0094-9000-2026-01263-4",
+    venue: "<strong>Theory of Probability and Mathematical Statistics</strong> 115: 37–60 (2026)",
+    journal: "https://doi.org/10.1090/tpms/1263",
     arxiv: "https://arxiv.org/abs/2601.21535",
     abstract: "We introduce a simple representation for isotropic spherical random fields and we discuss how it allows to discuss different notions of sparsity under isotropy. We also show how a suitable construction of sparse fields can mimic well the angular power spectrum and the polyspectra of some popular non-Gaussian fields, at the same time allowing for computationally efficient simulation algorithms. Using related ideas we also show how it is possible to obtain sparse approximations of spherical random fields which preserve isotropy, thus addressing an issue which has been raised in the Cosmological literature.",
     bibtex:
@@ -45,9 +45,10 @@ const PUBLICATIONS = [
   author  = {Greco, Giacomo and Marinucci, Domenico},
   title   = {Sparsity for isotropic spherical random fields},
   journal = {Theory of Probability and Mathematical Statistics},
+  volume  = {115},
+  pages   = {37--60},
   year    = {2026},
-  note    = {Published online},
-  url     = {https://pubs.ams.org/TPMS/0000-000-00/S0094-9000-2026-01263-4},
+  doi     = {10.1090/tpms/1263},
   eprint  = {2601.21535},
   archivePrefix = {arXiv},
   primaryClass  = {math.PR}
