@@ -47,7 +47,9 @@ const TEACHING = [
               {label: "Lezione 2 — Proprietà della media condizionale", url: "assets/compl_prob/lezione02.pdf"},
               {label: "Lezione 3 — Lemma di congelamento e leggi condizionali", url: "assets/compl_prob/lezione03.pdf"},
               {label: "Lezione 4 — Filtrazioni e tempi d'arresto", url: "assets/compl_prob/lezione04.pdf"},
-              {label: "Lezione 5 — Martingale, super- e submartingale", url: "assets/compl_prob/lezione05.pdf"}
+              {label: "Lezione 5 — Martingale, super- e submartingale", url: "assets/compl_prob/lezione05.pdf"},
+              {label: "Lezione 6 — Teorema d'arresto di Doob e rovina del giocatore", url: "assets/compl_prob/lezione06.pdf"},
+              {label: "Lezione 7 — Attraversamenti e convergenza q.c.", url: "assets/compl_prob/lezione07.pdf"}
             ]
           },
           {
